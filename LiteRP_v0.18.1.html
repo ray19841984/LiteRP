@@ -447,17 +447,7 @@
 
         // 🌟 Gemini 專屬安全過濾放寬參數（減少一般校園/情感劇情誤擋）
         function getGeminiSafetyExtension() {
-            if (sysConfig.useCloud && sysConfig.cloudProvider === 'gemini') {
-                return {
-                    safety_settings: [
-                        { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
-                        { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
-                        { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
-                        { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" }
-                    ]
-                };
-            }
-            return {};
+          return {};
         }
 
         async function fetchAIResponse() {
